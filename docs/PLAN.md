@@ -11,11 +11,18 @@ The overall plan (decisions, SilverBullet integration, tenancy, sanitizer, audit
 - so it is built from the same fork commit, in `knowledge-base-repository`.
 
 The shell provides:
-- Authress login (`login.rhosys.cloud`, KB application ID);
+- Authress login, exactly as SES UI:
+  - `@authress/login` `LoginClient` in `src/lib/auth.ts`
+  - `userSessionExists()` route guard
+  - `LoginView` handling the OAuth callback
+  - `InviteView` with `authenticate({ inviteId })`
+  - `ensureToken()` + `Authorization: Bearer` for `/api/*`
+  - `?token=` for the WebSocket
+  - settings (devices, MFA, linked identities)
 - account picker and account settings;
 - space list, create, rename and delete, and members;
-- the hand-off into a space: redirect to the space URL with a one-time code (see backend plan §4);
-- the re-login target for expired space sessions (`401` + `Location` → shell → back to the space).
+- opening a space is a plain link to the space URL on the same host. The SDK's `authorization` cookie is sent automatically (backend plan §4);
+- the re-login target for expired sessions. One difference from SES: `LoginView` must `location.assign()` a `redirect` that points outside the Vue router base (a space path), because `router.replace()` only handles in-app paths.
 
 | Path on `kb.rhosys.cloud` | Source | S3 bucket / prefix |
 | --- | --- | --- |
