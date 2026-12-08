@@ -69,4 +69,4 @@ Spaces themselves are served by the backend (origin per backend audit item A1).
 See backend plan §10:
 - A1: space origin, which decides the hand-off URLs.
 - A7: invites, account creation, billing.
-- B7: no preview environment for SilverBullet changes.
+- B7 (decided): no backend previews, same as SES; `/pr/<slug>/` previews cover the shell only.
